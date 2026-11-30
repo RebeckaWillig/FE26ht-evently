@@ -48,6 +48,9 @@
 
   /* Borders */
   --border-radius: 0.25rem;
+
+  /* Sizes */
+  --content-max-width: 1200px;
 }
 
 /* ==========================================
@@ -211,6 +214,9 @@ header {
   align-items: center;
   font-weight: 600;
 
+  max-width: var(--content-max-width);
+  margin-inline: auto;
+
   .logo {
     display: flex;
     align-items: center;
@@ -238,4 +244,14 @@ header {
       color: var(--purple-600);
     }
   }
+}
+
+main {
+  max-width: 1200px;
+  margin-inline: auto;
+}
+
+footer {
+  max-width: 1200px;
+  margin-inline: auto;
 }
