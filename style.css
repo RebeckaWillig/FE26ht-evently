@@ -110,6 +110,17 @@ button {
   padding: var(--spacing-xs) var(--spacing-m);
   border: 1px solid var(--purple-600);
   border-radius: var(--border-radius);
+
+  &:hover {
+    border-color: var(--purple-800);
+    background: var(--purple-800);
+    cursor: pointer;
+  }
+
+  &:active {
+    border-color: var(--purple-400);
+    background: var(--purple-400);
+  }
 }
 
 /* Custom premium scrollbar */
