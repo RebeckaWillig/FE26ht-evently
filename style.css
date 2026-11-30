@@ -251,7 +251,60 @@ main {
   margin-inline: auto;
 }
 
+/* ==========================================
+  Footer
+  ========================================== */
+
 footer {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+
   max-width: 1200px;
   margin-inline: auto;
+
+  .logo {
+    display: flex;
+    align-items: center;
+    column-gap: var(--spacing-xs);
+    font-size: var(--font-size-xl);
+    font-weight: 600;
+  }
+
+  .brand {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xs);
+  }
+
+  nav {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xs);
+
+    p {
+      text-transform: uppercase;
+    }
+
+    ul {
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacing-xs);
+    }
+  }
+
+  .contact {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing);
+
+    p {
+      text-transform: uppercase;
+    }
+
+    ul {
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacing);
+    }
+  }
 }
