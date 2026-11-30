@@ -223,6 +223,10 @@ header {
     flex-wrap: wrap;
     column-gap: var(--spacing-l);
     color: var(--gray-600);
+
+    a[aria-current="page"] {
+      color: var(--purple-600);
+    }
   }
 
   .actions {
