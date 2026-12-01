@@ -4,6 +4,7 @@
   --font-poppins: "Poppins", system-ui, -apple-system, sans-serif;
 
   /* Font sizes */
+  --font-size-s: 0.75rem;
   --font-size-m: 1rem;
   --font-size-l: 1.25rem;
   --font-size-xl: 1.5rem;
@@ -274,6 +275,18 @@ main {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: var(--spacing-l);
+
+  .tagline {
+    width: fit-content;
+    background-color: var(--purple-200);
+    padding: var(--spacing) var(--spacing-xs);
+    border-radius: 2px;
+
+    color: var(--purple-800);
+    text-transform: uppercase;
+    font-size: var(--font-size-s);
+    font-weight: 700;
+  }
 
   .img-grid {
     display: grid;
