@@ -114,7 +114,9 @@ p {
   text-wrap: pretty;
 }
 
-button {
+button,
+.button {
+  display: inline-block;
   color: var(--white);
   background: var(--purple-600);
   padding: var(--spacing-xxs) var(--spacing-m);
@@ -130,6 +132,22 @@ button {
   &:active {
     border-color: var(--purple-400);
     background: var(--purple-400);
+  }
+}
+
+.button-inverted {
+  background: var(--white);
+  color: var(--purple-600);
+
+  &:hover {
+    background: var(--gray-100);
+    color: var(--purple-800);
+  }
+
+  &:active {
+    border-color: var(--purple-400);
+    background: var(--white);
+    color: var(--purple-400);
   }
 }
 
@@ -292,6 +310,11 @@ main {
     padding: var(--spacing-s) 0;
     font-size: 4rem;
     font-weight: 800;
+  }
+
+  nav ul {
+    display: flex;
+    gap: var(--spacing-s);
   }
 
   .img-grid {
