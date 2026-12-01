@@ -271,6 +271,14 @@ footer {
   padding-block: var(--spacing-xl);
   background-color: var(--gray-900);
   color: var(--gray-300);
+
+  a:hover {
+    color: var(--gray-100);
+  }
+
+  a:active {
+    color: var(--gray-400);
+  }
 }
 
 .footer-layout {
@@ -293,6 +301,19 @@ footer {
 
     p {
       font-weight: 300;
+    }
+
+    .socials ul {
+      display: flex;
+      flex-direction: row;
+      gap: var(--spacing-s);
+
+      .social-icon {
+        display: flex;
+        padding: 8px;
+        border: 1px solid;
+        border-radius: 50%;
+      }
     }
   }
 
