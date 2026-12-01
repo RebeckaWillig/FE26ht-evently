@@ -285,7 +285,7 @@ header {
 main {
   display: flex;
   flex-direction: column;
-  padding-block: var(--spacing-l);
+  padding-block: var(--spacing-l) 0;
   gap: var(--spacing-l);
 }
 
@@ -342,6 +342,55 @@ main {
       &:first-child {
         grid-row: span 2;
       }
+    }
+  }
+}
+
+.benefits {
+  background: var(--mint-50);
+  padding-block: var(--spacing-xl);
+}
+
+.benefits-layout {
+  display: flex;
+  justify-content: space-around;
+
+  > div {
+    display: grid;
+    grid-template-columns: 4rem 15rem;
+    align-items: center;
+    gap: var(--spacing-m);
+  }
+
+  .benefit-icon {
+    background: var(--mint-200);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 4rem;
+    height: 4rem;
+    border-radius: 50%;
+
+    svg {
+      width: 2rem;
+      height: 2rem;
+    }
+  }
+
+  .benefit-text {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: var(--spacing-xxs);
+
+    h2 {
+      font-size: var(--font-size-l);
+      font-weight: 600;
+    }
+
+    p {
+      color: var(--gray-600);
+      font-size: var(--font-size-m);
     }
   }
 }
