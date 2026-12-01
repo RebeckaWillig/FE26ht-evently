@@ -258,9 +258,15 @@ header {
   }
 }
 
+/* ==========================================
+  Main
+  ========================================== */
+
 main {
-  max-width: 1200px;
-  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  padding-block: var(--spacing-l);
+  gap: var(--spacing-l);
 }
 
 /* ==========================================
