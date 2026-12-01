@@ -133,7 +133,7 @@ button {
 
 .container {
   width: 100%;
-  max-width: 1200px;
+  max-width: var(--content-max-width);
   margin-inline: auto;
 }
 
@@ -219,14 +219,15 @@ https://www.youtube.com/watch?v=cf-J4ffMBfo
   ========================================== */
 
 header {
+  padding-block: var(--spacing-s);
+}
+
+.header-layout {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
   font-weight: 600;
-
-  max-width: var(--content-max-width);
-  margin-inline: auto;
 
   .logo {
     display: flex;
