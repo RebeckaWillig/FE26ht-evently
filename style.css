@@ -41,7 +41,8 @@
 
   /* Spacing */
   --spacing: 0.25rem;
-  --spacing-xs: 0.5rem;
+  --spacing-xxs: 0.5rem;
+  --spacing-xs: 0.75rem;
   --spacing-s: 1rem;
   --spacing-m: 1.5rem;
   --spacing-l: 2rem;
@@ -115,7 +116,7 @@ p {
 button {
   color: var(--white);
   background: var(--purple-600);
-  padding: var(--spacing-xs) var(--spacing-m);
+  padding: var(--spacing-xxs) var(--spacing-m);
   border: 1px solid var(--purple-600);
   border-radius: var(--border-radius);
 
@@ -232,7 +233,7 @@ header {
   .logo {
     display: flex;
     align-items: center;
-    column-gap: var(--spacing-xs);
+    column-gap: var(--spacing-xxs);
     font-size: var(--font-size-xl);
   }
 
@@ -269,6 +270,29 @@ main {
   gap: var(--spacing-l);
 }
 
+.hero-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--spacing-l);
+
+  .img-grid {
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    gap: var(--spacing-xxs);
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 8px;
+
+      &:first-child {
+        grid-row: span 2;
+      }
+    }
+  }
+}
+
 /* ==========================================
   Footer
   ========================================== */
@@ -301,7 +325,7 @@ footer {
     .logo {
       display: flex;
       align-items: center;
-      column-gap: var(--spacing-xs);
+      column-gap: var(--spacing-xxs);
       font-size: var(--font-size-xl);
       font-weight: 700;
     }
