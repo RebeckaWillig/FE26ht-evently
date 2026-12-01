@@ -45,6 +45,7 @@
   --spacing-s: 1rem;
   --spacing-m: 1.5rem;
   --spacing-l: 2rem;
+  --spacing-xl: 4rem;
 
   /* Borders */
   --border-radius: 0.25rem;
@@ -90,6 +91,10 @@ body {
   font-family: var(--font-inter);
   color: var(--gray-900);
   background: var(--white);
+
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
 }
 
 h1,
@@ -124,6 +129,12 @@ button {
     border-color: var(--purple-400);
     background: var(--purple-400);
   }
+}
+
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
 }
 
 /* Custom premium scrollbar */
@@ -251,7 +262,92 @@ main {
   margin-inline: auto;
 }
 
+/* ==========================================
+  Footer
+  ========================================== */
+
 footer {
-  max-width: 1200px;
-  margin-inline: auto;
+  margin-top: auto;
+  padding-block: var(--spacing-xl);
+  background-color: var(--gray-900);
+  color: var(--gray-300);
+
+  a:hover {
+    color: var(--gray-100);
+  }
+
+  a:active {
+    color: var(--gray-400);
+  }
+}
+
+.footer-layout {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+
+  .brand {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-s);
+    max-width: 35ch;
+
+    .logo {
+      display: flex;
+      align-items: center;
+      column-gap: var(--spacing-xs);
+      font-size: var(--font-size-xl);
+      font-weight: 700;
+    }
+
+    p {
+      font-weight: 300;
+    }
+
+    .socials ul {
+      display: flex;
+      flex-direction: row;
+      gap: var(--spacing-s);
+
+      .social-icon {
+        display: flex;
+        padding: 8px;
+        border: 1px solid;
+        border-radius: 50%;
+      }
+    }
+  }
+
+  nav,
+  .contact {
+    display: flex;
+    flex-direction: column;
+
+    p {
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    ul {
+      display: flex;
+      flex-direction: column;
+      font-weight: 300;
+      max-width: 18ch;
+    }
+  }
+
+  nav {
+    gap: var(--spacing-s);
+
+    ul {
+      gap: var(--spacing-s);
+    }
+  }
+
+  .contact {
+    gap: var(--spacing-xs);
+
+    ul {
+      gap: var(--spacing-xs);
+    }
+  }
 }
