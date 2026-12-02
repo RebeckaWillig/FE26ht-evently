@@ -6,9 +6,10 @@
   /* Font sizes */
   --font-size-s: 0.75rem;
   --font-size-m: 1rem;
-  --font-size-l: 1.25rem;
+  --font-size-l: 1.1rem;
   --font-size-xl: 1.5rem;
   --font-size-2xl: 2rem;
+  --font-size-3xl: 4rem;
 
   /* Brand Colors */
   --purple-100: oklch(95.6% 0.028 282);
@@ -105,7 +106,6 @@ h3,
 h4,
 h5,
 h6 {
-  font-family: var(--font-poppins);
   text-wrap: balance;
   line-height: 1.1;
 }
@@ -250,13 +250,13 @@ header {
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  font-weight: 600;
 
   .logo {
     display: flex;
     align-items: center;
     column-gap: var(--spacing-xxs);
     font-size: var(--font-size-xl);
+    font-weight: 700;
   }
 
   nav ul {
@@ -264,6 +264,7 @@ header {
     flex-wrap: wrap;
     column-gap: var(--spacing-l);
     color: var(--gray-600);
+    font-weight: 600;
 
     a[aria-current="page"] {
       color: var(--purple-600);
@@ -317,8 +318,8 @@ main {
 
   h1 {
     padding: var(--spacing-xxs) 0;
-    font-size: 4rem;
-    font-weight: 800;
+    font-size: var(--font-size-3xl);
+    font-weight: 900;
   }
 
   .subtitle {
@@ -361,7 +362,7 @@ main {
 
   h2 {
     font-size: var(--font-size-xl);
-    font-weight: 600;
+    font-weight: 700;
   }
 
   form {
@@ -500,7 +501,7 @@ main {
         margin-inline: var(--spacing-xs);
 
         font-size: var(--font-size-l);
-        font-weight: 600;
+        font-weight: 700;
 
         white-space: nowrap;
         overflow: clip;
@@ -559,7 +560,7 @@ main {
 
     h2 {
       font-size: var(--font-size-l);
-      font-weight: 600;
+      font-weight: 700;
     }
 
     p {
@@ -639,6 +640,7 @@ footer {
       flex-direction: column;
       font-weight: 300;
       max-width: 18ch;
+      color: var(--gray-400);
     }
   }
 
