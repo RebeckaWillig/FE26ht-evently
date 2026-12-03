@@ -338,6 +338,7 @@ main {
 
   nav ul {
     display: flex;
+    flex-wrap: wrap;
     gap: var(--spacing-s);
   }
 
@@ -441,7 +442,10 @@ main {
 
   .popular-text {
     display: flex;
+    flex-wrap: wrap;
     justify-content: space-between;
+    gap: var(--spacing-s);
+    align-items: end;
 
     h2 {
       font-size: var(--font-size-2xl);
@@ -449,6 +453,7 @@ main {
     }
 
     a {
+      white-space: nowrap;
       color: var(--purple-600);
       font-weight: 600;
 
@@ -630,7 +635,7 @@ footer {
 .footer-layout {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
-  gap: var(--spacing-s);
+  gap: var(--spacing-l) var(--spacing-s);
 
   .brand {
     grid-column: span 2;
@@ -774,6 +779,54 @@ footer {
       grid-template-columns: 1fr;
       justify-items: center;
       text-align: center;
+    }
+  }
+}
+
+/* Mobile */
+@media (max-width: 639px) {
+  button,
+  .button {
+    font-size: var(--font-size-l);
+    padding: var(--spacing-xs) var(--spacing-l);
+  }
+
+  header {
+    padding-block: var(--spacing-l);
+  }
+
+  .hero-layout .subtitle {
+    font-size: var(--font-size-l);
+  }
+
+  .search-layout {
+    padding-inline: var(--spacing-m);
+
+    .search-form > * {
+      width: 100%;
+      min-width: 0;
+    }
+
+    .search-form div {
+      label {
+        font-size: var(--font-size-m);
+      }
+
+      input,
+      select {
+        padding: var(--spacing-xs) var(--spacing-s);
+        font-size: var(--font-size-l);
+      }
+    }
+  }
+
+  .benefits-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-layout {
+    .brand {
+      grid-column: 1 / -1;
     }
   }
 }
