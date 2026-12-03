@@ -6,9 +6,10 @@
   /* Font sizes */
   --font-size-s: 0.75rem;
   --font-size-m: 1rem;
-  --font-size-l: 1.25rem;
+  --font-size-l: 1.1rem;
   --font-size-xl: 1.5rem;
   --font-size-2xl: 2rem;
+  --font-size-3xl: 4rem;
 
   /* Brand Colors */
   --purple-100: oklch(95.6% 0.028 282);
@@ -105,7 +106,6 @@ h3,
 h4,
 h5,
 h6 {
-  font-family: var(--font-poppins);
   text-wrap: balance;
   line-height: 1.1;
 }
@@ -155,7 +155,7 @@ button,
 }
 
 .container {
-  width: 100%;
+  width: calc(100% - 4rem);
   max-width: var(--content-max-width);
   margin-inline: auto;
 }
@@ -250,13 +250,14 @@ header {
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  font-weight: 600;
+  gap: var(--spacing-l);
 
   .logo {
     display: flex;
     align-items: center;
     column-gap: var(--spacing-xxs);
     font-size: var(--font-size-xl);
+    font-weight: 700;
   }
 
   nav ul {
@@ -264,6 +265,7 @@ header {
     flex-wrap: wrap;
     column-gap: var(--spacing-l);
     color: var(--gray-600);
+    font-weight: 600;
 
     a[aria-current="page"] {
       color: var(--purple-600);
@@ -278,6 +280,10 @@ header {
     svg {
       color: var(--purple-600);
     }
+
+    .menu-button {
+      display: none;
+    }
   }
 }
 
@@ -290,6 +296,11 @@ main {
   flex-direction: column;
   padding-block: var(--spacing-l) 0;
   gap: var(--spacing-l);
+}
+
+.hero {
+  container-type: inline-size;
+  container-name: hero;
 }
 
 .hero-layout {
@@ -317,13 +328,12 @@ main {
 
   h1 {
     padding: var(--spacing-xxs) 0;
-    font-size: 4rem;
-    font-weight: 800;
+    font-size: clamp(var(--font-size-2xl), 5vw, var(--font-size-3xl));
+    font-weight: 900;
   }
 
   .subtitle {
     color: var(--gray-600);
-    max-width: 50ch;
   }
 
   nav ul {
@@ -349,6 +359,28 @@ main {
   }
 }
 
+@container hero (max-width: 54rem) {
+  .hero-layout {
+    grid-template-columns: 1fr;
+
+    h1 {
+      font-size: clamp(var(--font-size-2xl), 8vw, var(--font-size-3xl));
+    }
+
+    .img-grid {
+      grid-template-columns: 1fr 1fr 1fr;
+
+      img {
+        aspect-ratio: 1;
+
+        &:first-child {
+          grid-row: span 1;
+        }
+      }
+    }
+  }
+}
+
 .event-search {
   background: var(--purple-100);
   padding-block: var(--spacing-l);
@@ -361,16 +393,17 @@ main {
 
   h2 {
     font-size: var(--font-size-xl);
-    font-weight: 600;
+    font-weight: 700;
   }
 
   form {
     display: flex;
+    flex-wrap: wrap;
     align-items: end;
     gap: var(--spacing-m);
 
     div {
-      width: 100%;
+      flex: 1 1 16rem;
       display: flex;
       flex-direction: column;
       gap: var(--spacing-xxs);
@@ -393,6 +426,10 @@ main {
         /* Force the calender icon to be visible on white background */
         color-scheme: light;
       }
+    }
+
+    button {
+      margin-inline-start: auto;
     }
   }
 }
@@ -500,7 +537,7 @@ main {
         margin-inline: var(--spacing-xs);
 
         font-size: var(--font-size-l);
-        font-weight: 600;
+        font-weight: 700;
 
         white-space: nowrap;
         overflow: clip;
@@ -512,7 +549,7 @@ main {
         order: 4;
         grid-column: span 2;
         margin-inline: var(--spacing-xs);
-        margin-bottom: var(--spacing-s);
+        margin-block-end: var(--spacing-s);
 
         color: var(--gray-600);
       }
@@ -526,12 +563,14 @@ main {
 }
 
 .benefits-layout {
-  display: flex;
-  justify-content: space-around;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: var(--spacing-xl);
+  padding-inline: var(--spacing-l);
 
   > div {
     display: grid;
-    grid-template-columns: 4rem 15rem;
+    grid-template-columns: 4rem minmax(0, 1fr);
     align-items: center;
     gap: var(--spacing-m);
   }
@@ -559,7 +598,7 @@ main {
 
     h2 {
       font-size: var(--font-size-l);
-      font-weight: 600;
+      font-weight: 700;
     }
 
     p {
@@ -574,7 +613,7 @@ main {
   ========================================== */
 
 footer {
-  margin-top: auto;
+  margin-block-start: auto;
   padding-block: var(--spacing-xl);
   background-color: var(--gray-900);
   color: var(--gray-300);
@@ -590,9 +629,11 @@ footer {
 
 .footer-layout {
   display: grid;
-  grid-template-columns: 2fr 1fr 1fr 1fr;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+  gap: var(--spacing-s);
 
   .brand {
+    grid-column: span 2;
     display: flex;
     flex-direction: column;
     gap: var(--spacing-s);
@@ -639,6 +680,7 @@ footer {
       flex-direction: column;
       font-weight: 300;
       max-width: 18ch;
+      color: var(--gray-400);
     }
   }
 
@@ -655,6 +697,29 @@ footer {
 
     ul {
       gap: var(--spacing-xs);
+    }
+  }
+}
+
+/* ==========================================
+  Media queries
+  ========================================== */
+
+/* Desktop but full header does not fit */
+@media (max-width: 60rem) {
+  .header-layout {
+    nav {
+      display: none;
+    }
+
+    .actions {
+      button {
+        display: none;
+      }
+
+      .menu-button {
+        display: block;
+      }
     }
   }
 }
