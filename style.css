@@ -11,6 +11,10 @@
   --font-size-2xl: 2rem;
   --font-size-3xl: 4rem;
 
+  /* Svg sizes */
+  --svg-size-m: 1.25rem;
+  --svg-size-l: 2rem;
+
   /* Brand Colors */
   --purple-100: oklch(95.6% 0.028 282);
   --purple-200: oklch(91.7% 0.049 281);
@@ -229,6 +233,11 @@ header {
     column-gap: var(--spacing-xxs);
     font-size: var(--font-size-xl);
     font-weight: 700;
+
+    svg {
+      width: var(--svg-size-l);
+      height: var(--svg-size-l);
+    }
   }
 
   nav ul {
@@ -265,6 +274,8 @@ header {
     column-gap: var(--spacing-s);
 
     svg {
+      width: var(--svg-size-m);
+      height: var(--svg-size-m);
       color: var(--purple-600);
     }
 
@@ -577,8 +588,8 @@ main {
     border-radius: 50%;
 
     svg {
-      width: 2rem;
-      height: 2rem;
+      width: var(--svg-size-l);
+      height: var(--svg-size-l);
     }
   }
 
@@ -642,6 +653,11 @@ footer {
       font-size: var(--font-size-xl);
       font-weight: 700;
 
+      svg {
+        width: var(--svg-size-l);
+        height: var(--svg-size-l);
+      }
+
       a:active {
         color: var(--gray-400);
       }
@@ -658,9 +674,14 @@ footer {
 
       .social-icon {
         display: flex;
-        padding: 8px;
+        padding: var(--spacing-xxs);
         border: 1px solid;
         border-radius: 50%;
+
+        svg {
+          width: var(--svg-size-m);
+          height: var(--svg-size-m);
+        }
       }
     }
   }
