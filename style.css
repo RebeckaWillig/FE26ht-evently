@@ -238,8 +238,24 @@ header {
     color: var(--gray-600);
     font-weight: 600;
 
+    a:hover {
+      color: var(--gray-900);
+    }
+
+    a:active {
+      color: var(--gray-400);
+    }
+
     a[aria-current="page"] {
       color: var(--purple-600);
+
+      &:hover {
+        color: var(--purple-800);
+      }
+
+      &:active {
+        color: var(--purple-400);
+      }
     }
   }
 
@@ -603,7 +619,7 @@ footer {
   }
 
   a:active {
-    color: var(--gray-400);
+    color: var(--gray-600);
   }
 }
 
@@ -625,6 +641,10 @@ footer {
       column-gap: var(--spacing-xxs);
       font-size: var(--font-size-xl);
       font-weight: 700;
+
+      a:active {
+        color: var(--gray-400);
+      }
     }
 
     p {
