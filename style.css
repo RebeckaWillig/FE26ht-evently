@@ -581,7 +581,7 @@ main {
 
 .benefits-layout {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  grid-template-columns: repeat(3, 1fr);
   gap: var(--spacing-xl);
   padding-inline: var(--spacing-l);
 
@@ -784,8 +784,6 @@ footer {
   }
 
   .benefits-layout {
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
-
     > div {
       grid-template-columns: 1fr;
       justify-items: center;
